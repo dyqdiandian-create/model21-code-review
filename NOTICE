@@ -1,0 +1,5 @@
+Design base model: DeepSeek-R1-Distill-Qwen-32B (weights belong to their respective owners; not included here).
+This repository contains original prompts, a runner script, a JSON repair helper,
+sandbox verification scripts and synthetic trial records by Dai Yuanquan / Ruchen Team,
+licensed under MIT. Trial runs 2026-12-15 used an approximate channel
+(TeleAI Xing4.1-Preview), not the design base weights.
