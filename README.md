@@ -40,3 +40,5 @@ Key 只走环境变量，不进仓库。系统提示词见 [system_prompt.txt](s
 
 Copyright (c) 2026 wdd。本项目按 [MIT License](LICENSE) 授权；
 再分发须保留版权与许可声明并署名原作者。基座模型权重归其权利人，本仓不含权重，见 [NOTICE](NOTICE)。
+## v0.2 独立升级 (2026-12-15, wdd)
+参考代码审查降误报实践（只学方法），独立差异：confidence门槛+同根因去重，针对首跑2/7误报；`validate.py`校验JSON结构与置信度。

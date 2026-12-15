@@ -1,0 +1,12 @@
+[
+  {
+    "q": "a.py line1: def f(x,acc=[]): acc.append(x); return acc 预期每次调用独立列表",
+    "a": "{\"bugs\":[{\"file\":\"a.py\",\"line\":1,\"type\":\"mutable-default-argument\",\"severity\":\"high\",\"explanation\":\"默认参数acc=[]是可变对象，在函数定义时创建一次，多次调用共享同一个列表。调用f(1)返回[1]，随后调用f(2)会追加到同一列表返回[1,2]，违反每次调用独立列表的预期。\",\"fix_patch\":\"def f(x,acc=None):\\n    if acc is None:\\n        acc = []\\n    acc.append(x)\\n    return acc\",\"confidence\":0.99}],\"tests\":\"import a\\nl1 = a.f(1)\\nl2 = a.f(2)\\nassert l1 == [1], f'expected [1], got {l1}'\\nassert l2 == [2], f'expected [2], got {l2}'\\nassert l1 is not l2, 'each call must return an independent list'\",\"summary\":\"默认参数使用可变列表导致多次调用共享状态；误报风险极低。虽然该模式在Python中知名，但若未实际触发共享行为（如所有调用均显式传入acc）则不会复现。\"}",
+    "err": "[usage] {'prompt_tokens': 326, 'total_tokens': 575, 'completion_tokens': 249, 'prompt_tokens_details': {'cached_tokens': 0, 'text_tokens': 326}}"
+  },
+  {
+    "q": "b.py line1: def avg(xs): return sum(xs)/len(xs) 预期空列表返回0",
+    "a": "{\"bugs\":[{\"file\":\"b.py\",\"line\":1,\"type\":\"ZeroDivisionError\",\"severity\":\"high\",\"explanation\":\"当传入空列表时 len(xs)=0，sum(xs)/len(xs) 会抛出 ZeroDivisionError，而预期行为是返回 0。\",\"fix_patch\":\"def avg(xs): return sum(xs)/len(xs) if xs else 0\",\"confidence\":1}],\"tests\":\"def test_avg_empty():\\n    from b import avg\\n    assert avg([]) == 0\\n\\ndef test_avg_normal():\\n    from b import avg\\n    assert avg([1, 2, 3]) == 2\\n\",\"summary\":\"空列表调用 avg 会因除零抛出 ZeroDivisionError，修复为空列表返回 0；风险：误报概率极低，行为明确。\",\"notes\":\"无\"}",
+    "err": "[usage] {'prompt_tokens': 326, 'total_tokens': 509, 'completion_tokens': 183, 'prompt_tokens_details': {'cached_tokens': 256, 'text_tokens': 326}}"
+  }
+]
