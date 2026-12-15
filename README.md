@@ -36,7 +36,7 @@ Key 只走环境变量，不进仓库。系统提示词见 [system_prompt.txt](s
 
 ## 作者与版权 / Authors & Copyright
 
-**戴元泉 (Dai Yuanquan) / 如尘团队 (Ruchen Team)** — 设计、试跑、实测与维护。
+**wdd** — 设计、试跑、实测与维护。
 
-Copyright (c) 2026 戴元泉 / 如尘团队。本项目按 [MIT License](LICENSE) 授权；
+Copyright (c) 2026 wdd。本项目按 [MIT License](LICENSE) 授权；
 再分发须保留版权与许可声明并署名原作者。基座模型权重归其权利人，本仓不含权重，见 [NOTICE](NOTICE)。
