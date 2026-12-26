@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model21-code-review/review_schema.json",
+  "title": "Model21 strict code-review output (wdd)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bugs", "tests", "summary"],
+  "properties": {
+    "bugs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "type", "severity", "explanation", "fix_patch"],
+        "properties": {
+          "file": {"type": "string", "minLength": 1},
+          "line": {"type": "integer", "minimum": 1},
+          "type": {"type": "string", "minLength": 1},
+          "rule_id": {"type": "string", "pattern": "^CR[0-9]{3}$"},
+          "severity": {"type": "string", "enum": ["high", "medium", "low"]},
+          "explanation": {"type": "string", "minLength": 1},
+          "fix_patch": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "tests": {"type": "string"},
+    "summary": {"type": "string", "minLength": 1}
+  }
+}

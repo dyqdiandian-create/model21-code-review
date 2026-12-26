@@ -1,0 +1,63 @@
+{
+  "author": "wdd",
+  "cases": 52,
+  "positive_cases": 28,
+  "negative_cases": 24,
+  "expected_findings": 29,
+  "ast_static_layer": {
+    "tp": 28,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall_detection_rate": 0.9655,
+    "f1": 0.9825,
+    "clean_cases": 24,
+    "clean_case_false_positive_rate": 0.0,
+    "misses": [
+      "eval-getattr-miss"
+    ],
+    "false_alarm_cases": []
+  },
+  "regex_baseline": {
+    "tp": 21,
+    "fp": 7,
+    "fn": 8,
+    "precision": 0.75,
+    "recall_detection_rate": 0.7241,
+    "f1": 0.7368,
+    "clean_cases": 24,
+    "clean_case_false_positive_rate": 0.2917,
+    "misses": [
+      "mutable-kwonly-set",
+      "sql-var-taint",
+      "dup-dict-key",
+      "syntax-error",
+      "eval-alias",
+      "sql-augassign",
+      "mutable-in-tuple",
+      "eval-getattr-miss"
+    ],
+    "false_alarm_cases": [
+      "literal-eval",
+      "yaml-safeloader",
+      "secret-placeholder",
+      "md5-nonsecurity",
+      "comment-eval",
+      "string-except",
+      "noqa-suppressed"
+    ]
+  },
+  "schema_gate_eval": {
+    "json_loads_only_baseline": {
+      "correct": 5,
+      "total": 15,
+      "accuracy": 0.3333
+    },
+    "schema_gate": {
+      "correct": 15,
+      "total": 15,
+      "accuracy": 1.0
+    }
+  },
+  "note": "Synthetic labeled snippets authored for this repo; 1 known-hard positive (getattr indirection to eval) is included and counted as a miss. Not a real-world benchmark."
+}
